@@ -208,9 +208,9 @@
     if (Array.isArray(question.solution_steps) && question.solution_steps.length) {
       detailsItems.push(["Worked solution", (parent) => parent.append(renderSteps(question.solution_steps))]);
     }
-    if (question.instruction) detailsItems.push(["Instruction", () => appendDetailText(question.instruction)]);
-    if (question.total_marks !== undefined && question.total_marks !== null) detailsItems.push(["Marks", () => appendDetailText(question.total_marks)]);
-    if (Array.isArray(question.parse_notes) && question.parse_notes.length) detailsItems.push(["Notes", () => appendDetailText(question.parse_notes.join(" · "))]);
+    if (question.instruction) detailsItems.push(["Instruction", (parent) => appendDetailText(parent, question.instruction)]);
+    if (question.total_marks !== undefined && question.total_marks !== null) detailsItems.push(["Marks", (parent) => appendDetailText(parent, question.total_marks)]);
+    if (Array.isArray(question.parse_notes) && question.parse_notes.length) detailsItems.push(["Notes", (parent) => appendDetailText(parent, question.parse_notes.join(" · "))]);
     if (detailsItems.length) {
       const details = element("details", "question-details");
       const summary = element("summary", "", detailsItems.length === 1 ? detailsItems[0][0] : "More details");
