@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <title>OpexA | Question viewer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="OpexA question viewer home">
+          <span class="brand-mark" aria-hidden="true">o</span>
+          <span>opexa<span class="brand-period">.</span></span>
+        </a>
+        <span class="topbar-label">QUESTION LIBRARY <span class="topbar-dot"></span> JSON VIEWER</span>
+        <a class="topbar-link" href="https://opexa.com" target="_blank" rel="noreferrer">OpexA <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR MATERIAL, MADE CLEAR</div>
+          <h1>Questions worth<br><span>understanding.</span></h1>
+          <p class="intro-copy">A calmer way to explore your question data. Upload an OpexA JSON file and get straight to the content.</p>
+        </section>
+
+        <section class="upload-panel" id="drop-zone" aria-label="Upload question data">
+          <input id="file-input" type="file" accept=".json,application/json" hidden>
+          <div class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="upload-copy">
+            <h2>Bring your questions in</h2>
+            <p>Drop a JSON file here, or <button class="text-button" id="browse-button" type="button">browse files</button></p>
+            <span class="file-hint">OpexA question data · .json</span>
+          </div>
+          <button class="upload-button" id="upload-button" type="button">Choose a file <span aria-hidden="true">↑</span></button>
+        </section>
+        <p class="privacy-note"><span class="lock-icon" aria-hidden="true">◆</span> Your file stays in this browser. Nothing is uploaded to a server.</p>
+        <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+
+        <section class="library" id="library" hidden>
+          <div class="library-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR LIBRARY</div>
+              <h2 id="dataset-title">Questions</h2>
+              <p class="dataset-meta" id="dataset-meta"></p>
+            </div>
+            <button class="reset-button" id="reset-button" type="button">Remove file <span aria-hidden="true">×</span></button>
+          </div>
+          <div class="stats-row" id="stats-row"></div>
+          <div class="filter-bar">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <input id="search-input" type="search" placeholder="Search questions, topics, answers…" autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+            <label class="filter-select">
+              <span class="sr-only">Filter by question type</span>
+              <select id="type-filter"><option value="">All types</option></select>
+              <span aria-hidden="true">⌄</span>
+            </label>
+            <label class="filter-select topic-select">
+              <span class="sr-only">Filter by topic</span>
+              <select id="topic-filter"><option value="">All topics</option></select>
+              <span aria-hidden="true">⌄</span>
+            </label>
+          </div>
+          <div class="results-line">
+            <span id="results-count"></span>
+            <button id="clear-filters" class="clear-filters" type="button">Clear filters</button>
+          </div>
+          <div class="question-list" id="question-list"></div>
+          <div class="empty-results" id="empty-results" hidden>
+            <span aria-hidden="true">⌕</span>
+            <h3>No matching questions</h3>
+            <p>Try a different search or clear your filters.</p>
+          </div>
+        </section>
+      </main>
+      <footer class="footer"><span>OPEXA QUESTION VIEWER</span><span>MADE FOR THE DETAILS <span class="footer-star">✳</span></span></footer>
+    </div>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+    <script defer src="app.js"></script>
+  </body>
+</html>
